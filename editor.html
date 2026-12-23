@@ -109,6 +109,20 @@ async function saveDraft(){if(!cacheEnabled||busy||saving||!pages.length||drag)r
 setInterval(saveDraft,2500);
 $('resume').onclick=async()=>{if(busy)return;if(pages.length&&!confirm(tr('Mevcut belge yerine son kayıt açılsın mı?','Restore last draft?')))return;await withBusy(async()=>{const d=await draftIO('get');if(!d){status(tr('Kayıtlı belge yok.','No saved draft.'));return}const nextSources=new Map(),nextAssets=new Map();for(const [id,v] of d.src){if(v.type==='pdf'){const pdf=await pdfjs();v.doc=await pdf.getDocument({data:v.bytes.slice(),isEvalSupported:false}).promise}else if(v.image)v.image=await loadData(v.image);nextSources.set(id,v)}for(const [id,url] of d.images)nextAssets.set(id,await loadData(url));for(const v of sources.values())if(v.doc)v.doc.destroy().catch(()=>{});sources=nextSources;assets=nextAssets;cache.clear();thumbs.clear();history=[];future=[];serial=Math.max(serial,d.serial);await restore(d.state);lastDraft=d.state;status(tr('Son belge geri yüklendi.','Draft restored.'))})};
 $('cacheclear').onclick=async()=>{if(!confirm(tr('Bu cihazdaki kayıt silinsin ve otomatik kayıt kapatılsın mı?','Delete local draft and disable autosave?')))return;cacheEnabled=false;while(saving)await new Promise(r=>setTimeout(r,100));try{await draftIO('delete');lastDraft='';status(tr('Yerel kayıt silindi.','Local draft deleted.'))}catch(e){status(String(e),true)}};
-$('googlelogin').onclick=()=>status(tr('Google girişini etkinleştirmek için Firebase web yapılandırması ve yetkili alan adı gerekli.','Firebase web configuration and authorized domain required.'),true);
+
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script><script type="module">
+const btn=document.getElementById('googlelogin');
+btn.disabled=true;btn.textContent='Google…';
+try{
+const {initializeApp}=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js');
+const {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence}=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
+const app=initializeApp({apiKey:"AIzaSyCS6Un0SfSWIMbqnMiA14PO6gnbUjcReMc",authDomain:"foldylumivex.firebaseapp.com",projectId:"foldylumivex",storageBucket:"foldylumivex.firebasestorage.app",messagingSenderId:"532341152918",appId:"1:532341152918:web:f90eea02876bc1b315f6b7"});
+const auth=getAuth(app),provider=new GoogleAuthProvider();
+provider.setCustomParameters({prompt:'select_account'});
+await setPersistence(auth,browserLocalPersistence);
+const account=document.createElement('span');account.style.cssText='font-size:12px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';btn.before(account);
+onAuthStateChanged(auth,user=>{account.textContent=user?.displayName||user?.email||'';btn.textContent=user?'Çıkış yap':'Google ile giriş';btn.disabled=false});
+btn.onclick=async()=>{btn.disabled=true;try{if(auth.currentUser){await signOut(auth)}else{await signInWithPopup(auth,provider)}}catch(e){alert(e.code==='auth/unauthorized-domain'?'Firebase Authentication ayarlarına bu sitenin alan adını ekleyin.':e.code==='auth/operation-not-allowed'?'Firebase Authentication bölümünde Google sağlayıcısını etkinleştirin.':'Google giriş işlemi tamamlanamadı: '+(e.code||e.message))}finally{btn.disabled=false}};
+}catch(e){btn.textContent='Google ile giriş';btn.disabled=false;btn.onclick=()=>alert('Firebase bağlantısı kurulamadı. Sayfayı yenileyin.');console.error(e)}
 </script></body></html>
