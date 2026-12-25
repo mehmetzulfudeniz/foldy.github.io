@@ -56,3 +56,10 @@ header .brand{font-size:20px}header .toplinks button{font-size:12px;padding:7px 
  .app{display:flex;flex-direction:column}.left{position:static!important;z-index:auto!important;max-height:100px!important;overflow:auto!important}.left:has(.pageitems:empty){display:none}
  .stage{height:60dvh;min-height:300px}.right{max-height:none!important}.status{z-index:21}
 }
+@media(min-width:1100px){
+ #rb-table .rb-group{padding-left:8px;padding-right:8px}
+ #rb-table .rb-tools{gap:4px}
+ #rb-table button{padding-left:7px;padding-right:7px}
+ #rb-table .rb-number{gap:4px}
+}
+#fitwidth{font-size:12px}
