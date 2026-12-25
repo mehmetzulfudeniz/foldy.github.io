@@ -63,3 +63,7 @@ header .brand{font-size:20px}header .toplinks button{font-size:12px;padding:7px 
  #rb-table .rb-number{gap:4px}
 }
 #fitwidth{font-size:12px}
+.rb-panel{height:103px}
+.rb-formulabar.rb-no-cell{background:#f8fafb}
+.rb-formulabar.rb-no-cell input,.rb-formulabar.rb-no-cell button{background:#f1f5f6;color:#81949b;cursor:default}
+@media(max-width:740px){.rb-panel{height:101px}}
