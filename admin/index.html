@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Foldy Yönetim Paneli</title><link rel="stylesheet" href="admin.css?v=1">
+<script src="../analytics-config.js?v=1" defer></script><script src="admin.js?v=1" type="module"></script>
+</head>
+<body>
+<header class="header"><a class="brand" href="/"><span class="logo" aria-hidden="true">F</span><span>Foldy <small>YÖNETİM</small></span></a><div class="head-actions"><span id="identity" class="subtle"></span><a class="quiet" href="/">Siteye dön ↗</a><button id="logout" hidden>Çıkış yap</button></div></header>
+<main class="shell">
+<section id="login" class="login panel">
+  <div class="login-icon" aria-hidden="true">F</div><h1>Foldy yönetim paneli</h1><p>Foldy ziyaret ve araç istatistiklerine erişmek için ilgili Google Analytics mülkünde yetkili Google hesabınızla giriş yapın.</p>
+  <button class="primary" id="signin" disabled><span aria-hidden="true" class="google-g">G</span> Google ile güvenli giriş</button><p class="subtle" id="login-status" role="status">Giriş hazırlanıyor…</p>
+  <p class="note">Google Analytics yalnızca hesabınızın zaten görüntüleme yetkisine sahip olduğu verileri döndürür. Şifre veya gizli anahtar istenmez.</p>
+</section>
+<section id="dashboard" hidden>
+  <div class="welcome"><div><p class="eyebrow">FOLDY / WEB ANALİTİĞİ</p><h1>Ziyaretçi ve kullanım istatistikleri</h1><p class="subtle">Veriler Google Analytics 4 üzerinden gelir. Gerçek veriler gecikmeli olabilir.</p></div><div class="filter"><label for="period">Rapor dönemi</label><select id="period"><option value="7">Son 7 gün</option><option value="30" selected>Son 30 gün</option><option value="90">Son 90 gün</option></select><button id="refresh">Yenile</button></div></div>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <div id="property-choice" class="panel connect" hidden><h2>Foldy veri akışını seç</h2><p class="subtle">Erişim yetkin bulunan ve Foldy alan adıyla eşleşen web akışları.</p><select id="property-select"></select><button class="primary" id="connect">Raporu aç</button></div>
+  <div id="manual" class="panel connect" hidden><h2>Google Analytics bağlantısı</h2><p>Otomatik akış keşfi yapılamadı. Foldy GA4 mülk ve web akışı kimlikleri biliniyorsa girilebilir. Google yine bu mülke erişim yetkinizi doğrular.</p><div class="manual-fields"><label>Mülk kimliği (sayısal)<input id="property-id" inputmode="numeric" placeholder="GA4 mülk kimliği"></label><label>Web akışı kimliği (sayısal)<input id="stream-id" inputmode="numeric" placeholder="Web data stream ID"></label><button class="primary" id="manual-connect">Bağlan</button></div><p class="note">Bu kimlikler Measurement ID (G-...) değildir.</p></div>
+  <div id="reports" hidden>
+    <div class="statusline"><span id="stream-label" class="subtle"></span><span id="updated" role="status" class="subtle">—</span></div>
+    <div class="metrics">
+      <article class="panel metric live"><div class="metric-label"><i></i> Son 30 dk aktif kullanıcı</div><strong id="live">—</strong><span id="live-note" class="subtle">Gerçek zamanlı</span></article>
+      <article class="panel metric"><div class="metric-label">Bugünkü aktif kullanıcı</div><strong id="today">—</strong><span class="subtle">GA4 günlük rapor</span></article>
+      <article class="panel metric"><div class="metric-label" id="period-label">Dönem aktif kullanıcı</div><strong id="users">—</strong><span class="subtle" id="new-users">Yeni kullanıcı: —</span></article>
+      <article class="panel metric"><div class="metric-label">Sayfa görüntüleme</div><strong id="views">—</strong><span class="subtle" id="sessions">Oturum: —</span></article>
+      <article class="panel metric"><div class="metric-label">Ort. oturum süresi</div><strong id="duration">—</strong><span class="subtle">Saniye / oturum</span></article>
+      <article class="panel metric"><div class="metric-label">Başarıyla tamamlanan işlemler</div><strong id="operations">—</strong><span class="subtle" id="success-rate">Başarı oranı: —</span></article>
+    </div>
+    <section class="panel chart-panel"><div class="section-head"><div><h2>Ziyaretçi trafiği</h2><p class="subtle">Günlük aktif kullanıcılar (tekil günlük değerler)</p></div><button id="download" disabled>CSV dışa aktar</button></div><div id="traffic-chart" role="img" aria-label="Günlük ziyaretçi grafiği" class="chart empty">Veriler bekleniyor.</div></section>
+    <div class="two">
+      <section class="panel"><h2>En çok kullanılan araçlar</h2><p class="subtle">Başarılı ve başarısız tamamlanma olayları</p><div id="tools" class="rows empty">Veriler bekleniyor.</div></section>
+      <section class="panel"><h2>En çok ziyaret edilen sayfalar</h2><p class="subtle">Sayfa görüntüleme</p><div id="pages" class="rows empty">Veriler bekleniyor.</div></section>
+      <section class="panel"><h2>Ülkeler</h2><p class="subtle">Yaklaşık konum, aktif kullanıcılar</p><div id="countries" class="rows empty">Veriler bekleniyor.</div></section>
+      <section class="panel"><h2>Şehirler</h2><p class="subtle">Yaklaşık konum, aktif kullanıcılar</p><div id="cities" class="rows empty">Veriler bekleniyor.</div></section><section class="panel"><h2>Trafik kaynakları</h2><p class="subtle">Oturum kaynağı / aracısı</p><div id="sources" class="rows empty">Veriler bekleniyor.</div></section>
+      <section class="panel"><h2>Cihazlar</h2><p class="subtle">Aktif kullanıcılar</p><div id="devices" class="rows empty">Veriler bekleniyor.</div></section>
+      <section class="panel"><h2>Tarayıcılar</h2><p class="subtle">Aktif kullanıcılar</p><div id="browsers" class="rows empty">Veriler bekleniyor.</div></section>
+      <section class="panel"><h2>İşletim sistemleri</h2><p class="subtle">Aktif kullanıcılar</p><div id="os" class="rows empty">Veriler bekleniyor.</div></section>
+      <section class="panel"><h2>Yeni ve geri dönen ziyaretçiler</h2><p class="subtle">Dönemdeki kullanıcı türleri; aynı kullanıcı iki grupta da bulunabilir</p><div id="returning" class="rows empty">Veriler bekleniyor.</div></section><section class="panel"><h2>Google ile giriş</h2><p class="subtle">Foldy düzenleyicisinde başarılı giriş olayları (benzersiz kullanıcı sayısı değil)</p><div id="logins" class="single-stat">—</div></section>
+    </div>
+  </div>
+  <section class="panel integration"><h2>Entegrasyonlar</h2><div class="integrations-grid"><a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer"><span>Google Analytics 4</span><small>GA4 ayrıntılı raporlar ↗</small></a><a href="https://console.firebase.google.com/project/foldylumivex/overview" target="_blank" rel="noopener noreferrer"><span>Firebase</span><small>Kimlik doğrulama ve proje ayarları ↗</small></a><a href="https://clarity.microsoft.com/" target="_blank" rel="noopener noreferrer"><span>Microsoft Clarity</span><small>Maskelenmiş ana sayfa analizi ↗</small></a><a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer"><span>Search Console</span><small>Google arama görünürlüğü ↗</small></a></div><p id="tracking-status" class="note"></p></section>
+</section>
+<footer>Foldy · Lumivex Labs <a href="/privacy.html">Gizlilik bildirimi</a></footer>
+</main>
+</body></html>
