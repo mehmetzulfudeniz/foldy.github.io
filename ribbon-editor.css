@@ -1,0 +1,58 @@
+/* Foldy ribbon: compact controls, deep teal branding, a persistent cell bar. */
+body{--rb-line:#dce5e8;--rb-ink:#28434e;--rb-accent:#087e90;--rb-bg:#f8fbfc}
+header{padding:7px 16px;gap:10px;min-height:54px}
+header .brand{font-size:20px}header .toplinks button{font-size:12px;padding:7px 10px}
+.foldy-ribbon{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #cbd9df;box-shadow:0 3px 9px #17313e0b;min-width:0}
+.rb-tabs{display:flex;gap:3px;align-items:center;padding:0 12px;background:#f4f9fa;border-bottom:1px solid var(--rb-line);overflow-x:auto;scrollbar-width:thin}
+.rb-tabs .rb-tab{position:relative;border:0;background:transparent;border-radius:0;padding:10px 17px 9px;white-space:nowrap;font-size:13px;color:#415d68;font-weight:600;min-height:38px}
+.rb-tabs .rb-tab[aria-selected=true]{color:var(--rb-accent);background:#fff;font-weight:750;box-shadow:inset 0 -3px var(--rb-accent)}
+.rb-tabs .rb-tab:hover{background:#e7f4f5}
+#rb-collapse{margin-left:auto;flex:none;min-width:34px;background:transparent;border:0;padding:6px 10px;color:#57727d;font-size:16px}
+.rb-panel{display:flex;align-items:stretch;padding:8px 12px 5px;overflow-x:auto;scrollbar-width:thin;gap:0;min-height:103px;white-space:nowrap}
+.rb-group{display:flex;flex-direction:column;justify-content:space-between;flex:none;padding:0 10px 0 11px;border-right:1px solid #dce6e9;gap:6px}
+.rb-group:first-child{padding-left:0}.rb-group:last-child{border:0}
+.rb-tools{display:flex;align-items:center;gap:5px;flex:1;min-height:57px}
+.rb-label{font-size:10px;color:#6b828c;text-align:center;line-height:1.2;font-weight:600}
+.rb-panel button,.rb-panel select,.rb-panel input:not([type=checkbox]){font-size:12px;border:1px solid #d6e2e6;border-radius:5px;background:white;min-height:28px;max-height:34px;padding:5px 9px;color:#28434e}
+.rb-panel button:hover:not(:disabled){background:#eaf5f6;border-color:#9ccbce}
+.rb-panel button.primary{background:var(--rb-accent);border-color:var(--rb-accent);color:white}
+.rb-panel button.active,.rb-panel button[aria-pressed=true]{background:#dceff1;border-color:#78b3ba;color:#096c7b}
+.rb-panel button.rb-main{min-height:52px;max-height:none;font-weight:700;background:#e9f5f6;color:#087e90;border-color:#b9dadd}
+.rb-panel .rb-compact{min-height:27px;padding:4px 8px}
+.rb-stack{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.rb-row{display:flex;gap:4px;align-items:center}
+.rb-panel input.rb-size{width:63px;padding:4px 5px}.rb-panel select.rb-font{width:135px;padding:4px 6px}
+.rb-panel .rb-style{min-width:30px;min-height:28px;font-size:15px;padding:3px 7px;line-height:18px}
+#rb-left{ text-align:left; } #rb-center{text-align:center} #rb-right{text-align:right}
+.rb-panel .rb-color{display:flex;align-items:center;gap:4px;border:1px solid #d6e2e6;border-radius:5px;background:white;min-height:28px;padding:2px 4px;font-size:12px;cursor:pointer}
+.rb-panel .rb-color input{width:21px;min-height:21px;height:21px;padding:0;border:none;cursor:pointer}
+.rb-check{display:flex;align-items:center;gap:4px;font-size:11px;white-space:nowrap}.rb-check input{accent-color:var(--rb-accent)}
+.rb-number{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:11px;color:#516975}
+.rb-number input{width:58px;padding:3px 5px!important}
+.rb-formulabar{display:flex;align-items:center;gap:6px;background:#f7fafb;padding:6px 12px;border-top:1px solid var(--rb-line);min-width:0}
+.rb-address-wrap{display:flex;align-items:center;gap:5px;flex:none;color:#607681;font-size:11px}.rb-formulabar input,.rb-formulabar button{min-height:31px;border-radius:5px;padding:5px 8px;background:white;border:1px solid #cddde2;font-size:13px}
+#rb-address{width:95px;font-weight:650;color:#087e90}#rb-formula{flex:1;min-width:0;font-family:system-ui,sans-serif}
+#rb-fx{font:italic 17px Georgia,serif;color:#087e90}#rb-formula-apply{color:#087e90;font-weight:750}
+#rb-result{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#54707c;font-size:11px}
+.rb-cell-editor{position:absolute;z-index:12;border:2px solid #087e90!important;border-radius:2px!important;box-shadow:0 2px 10px #17313e33;outline:none;background:#fff;padding:4px 5px;line-height:1.15;min-width:65px;min-height:28px;font-family:Arial,sans-serif;user-select:text;touch-action:auto}
+.paperwrap canvas:focus{outline:none}.paperwrap canvas:focus-visible{outline:1px solid #8bbfc4}
+.foldy-ribbon[data-collapsed=true] #rb-body{display:none}
+.app.rb-no-pages{grid-template-columns:minmax(0,1fr) 265px}.app.rb-no-props{grid-template-columns:190px minmax(0,1fr)}.app.rb-no-pages.rb-no-props{grid-template-columns:minmax(0,1fr)}
+.app.rb-no-pages .left,.app.rb-no-props .right{display:none}
+@media(min-width:741px){
+ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+ header,.foldy-ribbon,.status{flex:none}
+ .app{min-height:0;flex:1;overflow:hidden;grid-template-rows:minmax(0,1fr)}
+ .app aside{max-height:none;overflow:auto}.center{min-height:0}.stage{height:auto;min-height:0;flex:1}.canvasbar{flex:none}
+ .status{padding:5px 12px;min-height:28px}
+}
+@media (min-width:741px) and (max-width:1000px){.app.rb-no-pages{grid-template-columns:minmax(0,1fr) 220px}.app.rb-no-props{grid-template-columns:145px minmax(0,1fr)}}
+@media(max-width:740px){
+ header{padding:6px 8px;gap:6px}header .toplinks{width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;white-space:nowrap}header .toplinks>*{flex:none}
+ .rb-tabs{padding:0 5px;gap:0}.rb-tabs .rb-tab{padding:9px 11px;font-size:12px;min-height:38px}
+ #rb-collapse{padding:4px 8px}.rb-panel{min-height:89px;padding:6px 7px 4px}.rb-group{padding:0 8px;gap:4px}.rb-tools{min-height:51px}
+ .rb-panel button,.rb-panel select,.rb-panel input:not([type=checkbox]){min-height:32px;max-height:none;padding:5px 7px}.rb-panel button.rb-main{min-height:55px}.rb-label{font-size:10px}
+ .rb-formulabar{padding:5px 6px;gap:4px}.rb-address-wrap span,#rb-result{display:none}#rb-address{width:66px}#rb-formula{font-size:16px;padding:4px 6px;min-height:35px}.rb-cell-editor{font-size:16px!important}
+ .app{display:flex;flex-direction:column}.left{position:static!important;z-index:auto!important;max-height:100px!important;overflow:auto!important}.left:has(.pageitems:empty){display:none}
+ .stage{height:60dvh;min-height:300px}.right{max-height:none!important}.status{z-index:21}
+}
