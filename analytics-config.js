@@ -3,11 +3,11 @@
  */
 window.FOLDY_ANALYTICS_CONFIG = Object.freeze({
   hostname: 'foldy.lumivexsoft.com',
-  measurementId: '',
-  propertyId: '',
-  streamId: '',
+  measurementId: 'G-NWE0NCZCZQ',
+  propertyId: '563207262',
+  streamId: '16613904775',
   // Only enable once GA4 Enhanced Measurement is OFF and privacy settings verified.
-  trackingEnabled: false,
+  trackingEnabled: true,
   clarityProjectId: '',
   // Optional: home page only, strict masking, separate explicit consent.
   clarityEnabled: false,
