@@ -7,12 +7,12 @@
   const gaConfigured = cfg.trackingEnabled === true && /^G-[A-Z0-9]+$/.test(cfg.measurementId);
   const clarityConfigured = cfg.clarityEnabled === true && /^[a-zA-Z0-9]+$/.test(cfg.clarityProjectId);
   const path = location.pathname;
-  const page = ({'/':'home','/index.html':'home','/editor.html':'editor','/studio.html':'studio','/converter.html':'converter'})[path];
+  const page = ({'/':'home','/index.html':'home','/en/':'home','/en/index.html':'home','/editor.html':'editor','/studio.html':'studio','/converter.html':'converter'})[path];
   if (!page) return;
   const home = page === 'home';
-  const en = (()=>{try{return localStorage.getItem('foldy-language') === 'en'}catch{return false}})();
+  const en = home ? document.documentElement.lang === 'en' : (()=>{try{return localStorage.getItem('foldy-language') === 'en'}catch{return false}})();
   const tr = (a,b)=>en?b:a;
-  const cleanPage = location.origin + (home?'/':'/'+page+'.html');
+  const cleanPage = location.origin + (home?(en?'/en/':'/'):'/'+page+'.html');
   const cleanReferrer = (()=>{try {const u=new URL(document.referrer);return /https?:/.test(u.protocol)?u.origin+'/':'';}catch{return ''}})();
   const cleanTitle = 'Foldy | '+({home:'Home',editor:'PDF Editor',studio:'PDF Studio',converter:'Converter'})[page];
   const formats = new Set(['pdf','docx','xlsx','xls','ods','csv','tsv','pptx','txt','rtf','html','jpg','jpeg','png','webp','gif','bmp','tiff','svg','image','avif','tif','json','xml','md','other']);

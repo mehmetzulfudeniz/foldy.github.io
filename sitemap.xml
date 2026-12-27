@@ -1,8 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://foldy.lumivexsoft.com/</loc></url>
-  <url><loc>https://foldy.lumivexsoft.com/editor.html</loc></url>
-  <url><loc>https://foldy.lumivexsoft.com/studio.html</loc></url>
-  <url><loc>https://foldy.lumivexsoft.com/converter.html</loc></url>
-  <url><loc>https://foldy.lumivexsoft.com/privacy.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://foldy.lumivexsoft.com/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://foldy.lumivexsoft.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://foldy.lumivexsoft.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://foldy.lumivexsoft.com/"/>
+  </url>
+  <url>
+    <loc>https://foldy.lumivexsoft.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://foldy.lumivexsoft.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://foldy.lumivexsoft.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://foldy.lumivexsoft.com/"/>
+  </url>
+  <url>
+    <loc>https://foldy.lumivexsoft.com/editor.html</loc>
+  </url>
+  <url>
+    <loc>https://foldy.lumivexsoft.com/converter.html</loc>
+  </url>
+  <url>
+    <loc>https://foldy.lumivexsoft.com/studio.html</loc>
+  </url>
+  <url>
+    <loc>https://foldy.lumivexsoft.com/privacy.html</loc>
+  </url>
 </urlset>

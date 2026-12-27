@@ -1,0 +1,20 @@
+// Insert inside the live match /databases/{database}/documents block.
+// The role document is provisioned only through the Firebase console or Admin SDK.
+match /foldyJsonFiles/{filename} {
+  function isJsonAdmin() {
+    return request.auth != null
+      && request.auth.token.firebase.sign_in_provider == 'password'
+      && request.auth.token.email == 'foldy-json-admin@foldy.lumivexsoft.com'
+      && request.auth.uid == get(/databases/$(database)/documents/foldyWebRoles/jsonAdmin).data.uid;
+  }
+  allow get, list: if isJsonAdmin();
+  allow create: if isJsonAdmin()
+    && request.resource.data.keys().hasAll(['filename', 'content'])
+    && request.resource.data.keys().hasOnly(['filename', 'content'])
+    && request.resource.data.filename == filename
+    && filename.matches('.{1,120}[.]json')
+    && request.resource.data.content is string
+    && request.resource.data.content.toUtf8().size() > 0
+    && request.resource.data.content.toUtf8().size() <= 524288;
+  allow update, delete: if false;
+}

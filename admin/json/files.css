@@ -1,0 +1,9 @@
+.files-shell{max-width:690px;margin:clamp(28px,6vh,68px) auto;padding:0 18px}
+.files-shell h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.04em;margin:0 0 22px}
+.files-shell h2{font-size:20px;margin:0}.files-shell form{display:grid;gap:14px;margin-top:16px}
+.files-shell label{display:grid;gap:5px;font-weight:650}.files-shell input{width:100%;min-width:0}
+.files-shell form button{justify-self:start}.files-shell p{margin:0;color:#45606c}
+.files-shell .section-head,.files-shell li{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#upload-form{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:22px}
+#files{list-style:none;padding:0}#files li{border-top:1px solid var(--line);padding:9px 0;overflow-wrap:anywhere}
+#status{padding-top:12px;min-height:2em}#status[data-error="true"]{color:#983322}
