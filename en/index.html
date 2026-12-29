@@ -31,17 +31,39 @@
 @media(max-width:600px){.lumivex-winter-snow i:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce),print{.lumivex-winter-snow{display:none}}
 
-/* Low, softly shaded snow accumulation along the viewport edge. */
-.lumivex-winter-snow::after{content:"";position:absolute;inset:auto 0 0;height:14px;pointer-events:none;opacity:.92;filter:drop-shadow(0 -1px 1px rgba(104,146,177,.35));background:
-radial-gradient(ellipse 13% 90% at 3% 100%,#f6fbff 94%,transparent 100%),
-radial-gradient(ellipse 15% 62% at 17% 100%,#f8fcff 94%,transparent 100%),
-radial-gradient(ellipse 12% 78% at 31% 100%,#f5faff 94%,transparent 100%),
-radial-gradient(ellipse 14% 55% at 45% 100%,#f8fcff 94%,transparent 100%),
-radial-gradient(ellipse 15% 86% at 59% 100%,#f5faff 94%,transparent 100%),
-radial-gradient(ellipse 13% 63% at 74% 100%,#f8fcff 94%,transparent 100%),
-radial-gradient(ellipse 16% 80% at 89% 100%,#f5faff 94%,transparent 100%),
-linear-gradient(to top,#c7ddeb 0,#edf5fb 20%,transparent 36%)}
-@media(max-width:600px){.lumivex-winter-snow::after{height:8px}}
+/* Organic, softly sculpted snow accumulation along the viewport edge. */
+.lumivex-winter-snow{
+ --lumivex-bank-height:24px;
+ --lumivex-bank-contour:
+  radial-gradient(ellipse 10% 92% at 2% 100%,#000 98%,transparent 100%),
+  radial-gradient(ellipse 12% 54% at 13% 100%,#000 97%,transparent 100%),
+  radial-gradient(ellipse 9% 75% at 24% 100%,#000 98%,transparent 100%),
+  radial-gradient(ellipse 13% 45% at 33% 100%,#000 97%,transparent 100%),
+  radial-gradient(ellipse 11% 87% at 44% 100%,#000 98%,transparent 100%),
+  radial-gradient(ellipse 8% 64% at 55% 100%,#000 98%,transparent 100%),
+  radial-gradient(ellipse 12% 41% at 65% 100%,#000 97%,transparent 100%),
+  radial-gradient(ellipse 10% 82% at 75% 100%,#000 98%,transparent 100%),
+  radial-gradient(ellipse 10% 55% at 86% 100%,#000 97%,transparent 100%),
+  radial-gradient(ellipse 11% 94% at 98% 100%,#000 98%,transparent 100%),
+  linear-gradient(to top,#000 0 28%,transparent 29%);
+}
+.lumivex-winter-snow::before,.lumivex-winter-snow::after{
+ content:"";position:absolute;inset:auto 0 0;pointer-events:none;
+ -webkit-mask-image:var(--lumivex-bank-contour);mask-image:var(--lumivex-bank-contour);
+}
+.lumivex-winter-snow::before{height:calc(var(--lumivex-bank-height) + 2px);background:linear-gradient(to bottom,rgba(123,158,183,.46),rgba(174,201,222,.32));}
+.lumivex-winter-snow::after{
+ height:var(--lumivex-bank-height);
+ background:
+  radial-gradient(ellipse at 9% 23%,rgba(255,255,255,.95) 0,transparent 23%),
+  radial-gradient(ellipse at 28% 89%,rgba(153,190,218,.22) 0,transparent 18%),
+  radial-gradient(ellipse at 45% 18%,rgba(255,255,255,.96) 0,transparent 22%),
+  radial-gradient(ellipse at 67% 99%,rgba(144,182,211,.22) 0,transparent 22%),
+  radial-gradient(ellipse at 83% 31%,rgba(255,255,255,.98) 0,transparent 24%),
+  linear-gradient(to bottom,#fff 0%,#f8fcff 40%,#e5f0f8 78%,#c8ddec 100%);
+}
+#bar:not([hidden])~.lumivex-winter-snow{--lumivex-bank-height:10px}
+@media(max-width:600px){.lumivex-winter-snow{--lumivex-bank-height:13px}#bar:not([hidden])~.lumivex-winter-snow{--lumivex-bank-height:8px}}
 </style>
 </head><body>
 <header class="nav"><div class="wrap nav-inner"><a class="brand" href="#home" aria-label="Foldy"><span class="logo"><b>F</b><img src="https://lumivexsoft.com/assets/foldy.webp" alt="Foldy" onerror="this.remove()"></span><span>Foldy<small>BY LUMIVEX LABS</small></span></a><nav class="links" id="navlinks" aria-label="Navigation"><a href="/editor.html" data-en="PDF editor">PDF editor</a><a href="/studio.html" data-en="Web tools">Web tools</a><a href="/converter.html" data-en="Convert files">Convert files</a><a href="#features" data-en="Features">Features</a><a href="#film" data-en="Product film">Product film</a><a href="#workflow" data-en="Workflow">Workflow</a><a href="#faq" data-en="FAQ">FAQ</a></nav><div class="actions"><a class="lang" href="/" hreflang="tr" lang="tr" aria-label="Türkçe">TR</a><a class="btn" href="/editor.html" data-en="Open PDF editor">Open PDF editor</a><button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Menu">☰</button></div></div></header>
