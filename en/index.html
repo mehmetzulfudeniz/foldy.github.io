@@ -28,7 +28,7 @@
 .lumivex-winter-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20;contain:strict}
 .lumivex-winter-snow i{position:absolute;top:-8px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#f7fcff;box-shadow:0 0 1px 1px rgba(125,166,194,.25);opacity:var(--o);animation:lumivex-winter-fall var(--t) linear var(--d) infinite;pointer-events:none}
 @keyframes lumivex-winter-fall{0%{transform:translate(0,-8px)}50%{transform:translate(var(--w),50vh)}100%{transform:translate(0,calc(100vh + 16px))}}
-@media(max-width:600px){.lumivex-winter-snow i:nth-child(n+5){display:none}}
+@media(max-width:600px){.lumivex-winter-snow i:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce),print{.lumivex-winter-snow{display:none}}
 </style>
 </head><body>
