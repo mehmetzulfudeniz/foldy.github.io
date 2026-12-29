@@ -30,6 +30,18 @@
 @keyframes lumivex-winter-fall{0%{transform:translate(0,-8px)}50%{transform:translate(var(--w),50vh)}100%{transform:translate(0,calc(100vh + 16px))}}
 @media(max-width:600px){.lumivex-winter-snow i:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce),print{.lumivex-winter-snow{display:none}}
+
+/* Low, softly shaded snow accumulation along the viewport edge. */
+.lumivex-winter-snow::after{content:"";position:absolute;inset:auto 0 0;height:14px;pointer-events:none;opacity:.92;filter:drop-shadow(0 -1px 1px rgba(104,146,177,.35));background:
+radial-gradient(ellipse 13% 90% at 3% 100%,#f6fbff 94%,transparent 100%),
+radial-gradient(ellipse 15% 62% at 17% 100%,#f8fcff 94%,transparent 100%),
+radial-gradient(ellipse 12% 78% at 31% 100%,#f5faff 94%,transparent 100%),
+radial-gradient(ellipse 14% 55% at 45% 100%,#f8fcff 94%,transparent 100%),
+radial-gradient(ellipse 15% 86% at 59% 100%,#f5faff 94%,transparent 100%),
+radial-gradient(ellipse 13% 63% at 74% 100%,#f8fcff 94%,transparent 100%),
+radial-gradient(ellipse 16% 80% at 89% 100%,#f5faff 94%,transparent 100%),
+linear-gradient(to top,#c7ddeb 0,#edf5fb 20%,transparent 36%)}
+@media(max-width:600px){.lumivex-winter-snow::after{height:8px}}
 </style>
 </head><body>
 <header class="nav"><div class="wrap nav-inner"><a class="brand" href="#home" aria-label="Foldy"><span class="logo"><b>F</b><img src="https://lumivexsoft.com/assets/foldy.webp" alt="Foldy" onerror="this.remove()"></span><span>Foldy<small>BY LUMIVEX LABS</small></span></a><nav class="links" id="navlinks" aria-label="Navigation"><a href="/editor.html" data-en="PDF editor">PDF editor</a><a href="/studio.html" data-en="Web tools">Web tools</a><a href="/converter.html" data-en="Convert files">Convert files</a><a href="#features" data-en="Features">Features</a><a href="#film" data-en="Product film">Product film</a><a href="#workflow" data-en="Workflow">Workflow</a><a href="#faq" data-en="FAQ">FAQ</a></nav><div class="actions"><a class="lang" href="/" hreflang="tr" lang="tr" aria-label="Türkçe">TR</a><a class="btn" href="/editor.html" data-en="Open PDF editor">Open PDF editor</a><button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Menu">☰</button></div></div></header>
