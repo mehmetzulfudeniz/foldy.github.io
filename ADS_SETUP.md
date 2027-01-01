@@ -1,20 +1,26 @@
-# Foldy Web — kontrollü reklam yayını (varsayılan: KAPALI)
+# Foldy Web reklam hazırlığı
 
-Tek manuel, duyarlı reklam alanı Türkçe ve İngilizce tanıtım sayfasında, akış içinde ve indirme/düzenleme butonlarından uzak. Otomatik reklamlar, açılır reklamlar, ekran üstü reklamlar, geçiş veya ödüllü reklam yok. Editör, dönüştürücü, Studio ve yönetim sayfalarında reklam scripti yok. URL sorgusu veya fragment bulunan ziyaretlerde reklam başlatılmaz. Analitik izni reklam izni değildir.
+1 Ocak 2027 kontrolünde kök [ads.txt](https://lumivexsoft.com/ads.txt) HTTP 200 ile aşağıdaki satırı sundu.
 
-## Etkinleştirme
-1. Google AdSense'te **Sites** ekranında `lumivexsoft.com` kök alan adının onay durumunu kontrol edin. Foldy alt alan adı için hesabın gösterdiği kuralları kullanın. AdMob kimliği kullanmayın. Doğrulama gerekiyorsa hesapta verilen meta etiketi veya ads.txt satırını ekleyin; uydurma kimlik kullanmayın.
-2. AdSense'te yalnızca manuel Responsive Display ad unit oluşturun. Auto ads, anchor ve vignette kapalı kalsın. Kök alan adındaki ads.txt dosyası için Google hesabının sağladığı yetkili satırları kullanın. Mevcut satırları silmeyin; ayrı alt alan adı yetkilendirmesi gerekip gerekmediğini kontrol edin.
-3. Privacy & messaging veya Google sertifikalı CMP'nin desteklediği entegrasyonu kurun; `__tcfapi` işlevini reklam scriptinden önce kullanılabilir kılın. CMP'nin gerçek çerez/izin ve geri alma davranışını test edin; sadece özel Foldy izin düğmesi veya yapılandırmadaki boolean değer sertifikasyon yerine geçmez. Reklam kişiselleştirme seçeneklerini hesapta yapılandırın. ABD ve diğer ilgili bölgesel gizlilik yükümlülüklerini değerlendirin. Bu hazırlık evrensel uygunluk garantisi değildir.
-4. `foldy-ads-config.js` içine doğrulanmış `ca-pub-...` ve reklam birimi kimliği (data-ad-slot) ekleyin. Yalnızca onay + CMP gerçek doğrulaması sonrası `enabled` ve `certifiedCmpConfigured` değerlerini true yapın. Gizlilik sayfasındaki "reklam sağlayıcısı etkin değildir" durumunu güncelleyin. Sayfaların sürüm parametrelerini yükseltin.
-5. Temiz TR ve EN tarayıcıda (masaüstü/mobil) ret ve izin akışını test edin. İzin verilmeden, belirsiz CMP durumunda, ret halinde ve araç sayfalarında Google reklam isteği olmamalı. İzin + geçerli CMP durumunda tek reklam isteği; reklam engelleyici/çevrimdışı durumda araçlar çalışır. Geri alma sonrası sayfa yenilenir ve reklam tekrar yüklenmez. CMP'nin kendi geri alma mekanizmasını ayrıca doğrulayın. Hiçbir testte gerçek reklama tıklamayın.
-6. Gerçek reklam gösterimi, hesap onayı ve ad unit/cmp etkinliği doğrulanmadan "reklam geliri başladı" denmez.
+```text
+google.com, pub-9959229570851256, DIRECT, f08c47fec0942fa0
+```
 
-Resmi kaynaklar:
-- https://support.google.com/adsense/answer/12169212
-- https://support.google.com/adsense/answer/9785052
-- https://support.google.com/adsense/answer/9274025
-- https://support.google.com/adsense/answer/13554116
-- https://support.google.com/adsense/answer/1282097
+Canlı Foldy yapılandırmasında yayıncı ve reklam birimi alanları boştu. İzin kodu bir TCF sağlayıcısı bekliyordu. İki tanıtım sayfasında da sağlayıcı etiketi bulunmuyordu. Bu hazırlıkta yayıncı alanı yukarıdaki kayıtla eşleşir. AdSense site onayı, reklam birimi ve alan adına bağlı CMP kurulumu henüz doğrulanmadı.
 
-Yerel otomatik kontroller: `node tests/foldy-release-regression.cjs` (ağ isteği yok, gerçek reklam verisi yok).
+## Hesapta tamamlanacak işlemler
+
+1. AdSense → Siteler ekranında yayıncı hesabını, Foldy'yi kapsayan `lumivexsoft.com` kaydında onay durumunun **Hazır (Ready)** ve ads.txt durumunun **Yetkili (Authorized)** olduğunu ayrı ayrı kontrol edin. Onay kaydını ve kontrol tarihini sürüm notuna ekleyin. Kök dosyada değişiklik gerekmiyor.
+2. AdSense → Reklamlar bölümünde bu siteye uygulanan Otomatik reklamları kapalı tutun. Tek bir **duyarlı görüntülü reklam birimi** oluşturun. Birimin kodundaki `data-ad-client` değerini yayıncıyla karşılaştırın. `data-ad-slot` değerini `foldy-ads-config.js` içindeki `homeSlotId` alanına metin olarak girin. Birim iki dilde ortak kullanılır.
+3. Cookiebot CMP'de `foldy.lumivexsoft.com` alan adını tanımlayın. Web için güncel sertifika durumunu kontrol edin. TCF ve Google Advertising Products sağlayıcısını yapılandırın. TR/EN kabul, ret ve tercihi değiştirme seçeneklerini, tüm bölgelerde açık pazarlama tercihini ve hizmet verilen bölgelerin gerektirdiği ek kontrolleri doğrulayın. Yayımlanan alan adı grubunun **CBID** değerini `cookiebotDomainGroupId` alanına girin. İkinci bir CMP veya otomatik engelleme etiketi eklemeyin. Kaynak kodu CMP'yi manuel modda başlatır. Örnek kimliklerle etkinleştirmeyin.
+4. `enabled` kapalıyken birim veya CBID girilmesi üçüncü taraf betiğini başlatmaz. Site onayı hesapta görüldükten sonra `adSenseApprovalVerified` değerini, gerçek CMP ayarları doğrulandıktan sonra `certifiedCmpConfigured` değerini işaretleyin. Bunlar operatörün kaydettiği kontrollerdir. Tarayıcı AdSense hesabına bağlanıp onay sorgulamaz.
+5. Test ortamında gerçek alan adı için verilen CMP ayarlarını doğrularken AdSense betiğini ağ katmanında engelleyin veya yerel bir test yanıtıyla karşılayın. Canlı yayına geçişte `privacy.html` içindeki TR/EN durum bilgisini, sağlayıcı açıklamasını ve CMP bağlantısını güncelleyin. Hesap doğrulaması ve kabul kontrolleri tamamlanınca ayrı bir yayın değişikliğinde `enabled` açılabilir. Hızlı kapatma için `enabled` değerini false yapıp iki giriş sayfasında yapılandırma URL'sinin sürümünü yükseltin.
+
+## Kabul kontrolleri
+
+- `node tests/foldy-release-regression.cjs` çevrimdışı çalışır. Teslim sürümünde kapalı üretim ayarlarını da doğrular. Etkinleştirme sürümünde yalnızca gerçek üretim durumunu bekleyen kontrolleri güncelleyin. Olumsuz izin ve onay senaryolarını koruyun.
+- Temiz tarayıcıda TR ve EN ana sayfaları açın. Teslim sürümünde Cookiebot ve AdSense istek sayıları sıfır olmalı. Düzenleyici, dönüştürücü, Studio, yönetim ve gizlilik sayfalarında da her iki sağlayıcı için sıfır olmalı. Sorgu ve fragment ile açılan tanıtım sayfalarında da yükleyici çalışmamalı.
+- Onaylı test yapılandırmasında yalnızca izinli ana sayfalarda önce Cookiebot yüklenir. TCF hazır olmadan, ret veya belirsiz sonuçta, pazarlama kapalıyken veya Foldy'nin ayrı isteğe bağlı reklam tercihi verilmeden AdSense betiği ve reklam birimi isteği oluşmamalı. Analitik seçimi reklam izni sağlamaz.
+- Olumlu senaryoda görünür, yeterli genişlikteki alanda tek manuel birim başlatılmalı. Aynı izin olayı tekrarlandığında ikinci birim oluşmamalı. CMP tercihleri düğmesi Cookiebot'u yeniden açmalı. İzni geri alın, yenilemeden sonra reklamın gelmediğini kontrol edin. Reklam engelleyici ve ağ kesintisiyle belge araçlarını ayrıca deneyin. Canlı reklama tıklamayın.
+
+[AdSense site durumları](https://support.google.com/adsense/answer/12170222) · [Google sertifikalı CMP listesi](https://support.google.com/adsense/answer/13554116) · [Cookiebot TCF entegrasyonu](https://support.cookiebot.com/hc/en-us/articles/360007652694)
