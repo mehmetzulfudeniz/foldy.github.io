@@ -7,7 +7,7 @@ let count=0;const eq=(a,b,n)=>{assert.equal(JSON.stringify(a),JSON.stringify(b),
 const e=O.formulaEngine(s);for(const [k,v] of Object.entries({B1:1250.5,B2:49.5,B3:1300,B4:1300,B5:2,B6:650,B7:1300,C1:"0007",C2:.455,C3:1.125,C4:"1.25,50",C5:1.25,C6:1000000.25,C7:-1250.5,C8:1250.5,C9:1250.5,C10:"999.999.999.999.999.999,50",C11:"1,234.50"}))eq(e.get(k),v,k);
 const cf={sourceId:"t",range:"A1:B2",header:false},data=O.chartData(cf,[{type:"table",id:"t",sheet:s}]);eq(data.labels,["Şubat","Mart"],"chart labels");eq(data.series[0].values,[1250.5,49.5],"chart values");eq(O.display(e.get("B3"),{format:"number",decimals:2},"tr"),"1.300,00","format");
 const copy=O.normalize(JSON.parse(JSON.stringify(s)));eq(O.formulaEngine(copy).get("B3"),1300,"round trip");copy.cells.B1="2.000,50";eq(O.formulaEngine(copy).get("B3"),2050,"recalculation");eq(O.chartData(cf,[{type:"table",id:"t",sheet:copy}]).series[0].values,[2000.5,49.5],"chart refresh");eq(O.formulaEngine(s).get("B3"),1300,"original");
-for(const p of ["index.html","en/index.html"]){eq(read(p).match(/id="foldy-ad"/g)?.length,1,p+" slot count");eq(read(p).includes("foldy-ads.js?v=2"),true,p+" script")}
+for(const p of ["index.html","en/index.html"]){eq(read(p).match(/id="foldy-ad"/g)?.length,1,p+" slot count");eq(read(p).includes("foldy-ads.js?v=3"),true,p+" script")}
 for(const p of ["editor.html","converter.html","studio.html","admin/index.html","admin/json/index.html","privacy.html"]){eq(read(p).includes("foldy-ads.js"),false,p+" standalone")}
 for (const page of ["editor.html","converter.html","studio.html","admin/index.html","admin/json/index.html","privacy.html"])
   eq(/foldy-ads|adsbygoogle|googlesyndication|consent\.cookiebot/i.test(read(page)),false,page+" ad and CMP isolation");

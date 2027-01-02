@@ -31,7 +31,7 @@
   try { optedIn = localStorage.getItem(key) === "yes"; } catch {}
 
   function updateControl() {
-    control.textContent = optedIn ? t("Reklam iznini geri al", "Withdraw ad permission") :
+    control.textContent = optedIn ? t("Reklamı kapat", "Close ad") :
       t("Reklamları kabul et", "Allow advertisements");
     control.setAttribute("aria-pressed", String(optedIn));
   }
